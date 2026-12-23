@@ -1,0 +1,7 @@
+backend/cravings_prices.db
+backend/__pycache__/
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/

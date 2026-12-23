@@ -1,0 +1,453 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cravings Catering | Farm Procurement System v3.0</title>
+<style>
+:root{--wine:#43112f;--wine2:#5b173f;--cream:#fbf3e9;--paper:#fffaf4;--gold:#e6bd62;--green:#4f8c35;--ink:#291b22;--muted:#76666e;--line:#eadbd5;--red:#a43d45}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.serif,h1,h2,h3{font-family:Georgia,'Times New Roman',serif}.topbar{height:76px;background:var(--wine);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:20;box-shadow:0 3px 15px #230b1b33}.brand img{width:190px;height:62px;object-fit:contain}.nav{display:flex;gap:7px;align-items:center}.nav button{border:0;background:transparent;color:#f9edf2;padding:12px 13px;border-radius:8px}.nav button:hover,.nav button.active{background:#ffffff18}.login{border:1px solid #e8cbd8!important;border-radius:24px!important}.hero{min-height:430px;background:linear-gradient(90deg,#160d13c9,#160d1360 50%,#160d1320),url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85') center/cover;display:flex;align-items:center;padding:55px 8%;color:white}.hero-copy{max-width:660px}.hero-logo{width:min(360px,75vw);height:115px;object-fit:contain;object-position:left center;margin-bottom:8px}.hero h1{font-size:clamp(2.4rem,5vw,4.5rem);line-height:.98;margin:0 0 14px}.hero p{font-family:Georgia,serif;font-size:21px;font-style:italic;margin:0 0 25px}.btn{border:0;border-radius:9px;padding:12px 18px;background:var(--wine);color:white;font-weight:700}.btn:hover{background:var(--wine2)}.btn.gold{background:var(--gold);color:#321322}.btn.light{background:#fff;color:var(--wine);border:1px solid var(--line)}.btn.danger{background:#a43d45}.features{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:22px 5%;background:#fff8f0;border-bottom:1px solid var(--line)}.feature{display:flex;gap:12px;align-items:center;padding:8px 18px;border-right:1px solid #d8b9c5}.feature:last-child{border:0}.feature-icon{width:42px;height:42px;border-radius:50%;background:var(--wine);color:white;display:grid;place-items:center;font-size:19px}.feature b{display:block;font-size:14px}.feature small{color:var(--muted)}main{max-width:1450px;margin:auto;padding:30px 5% 65px}.section{scroll-margin-top:95px;margin:35px 0}.eyebrow{color:var(--wine2);letter-spacing:2px;font-size:11px;font-weight:800;text-transform:uppercase}.section h2{font-size:clamp(1.8rem,3vw,2.5rem);color:var(--wine);margin:7px 0}.sub{color:var(--muted);margin:0 0 20px}.grid{display:grid;gap:18px}.grid.two{grid-template-columns:1.15fr .85fr}.grid.three{grid-template-columns:repeat(3,1fr)}.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 5px 20px #4a18300a}.card h3{color:var(--wine);margin:0 0 15px;font-size:21px}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.field label{display:block;font-size:12px;font-weight:700;color:var(--wine);margin:0 0 6px}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #e4d4ce;border-radius:8px;background:white;outline:none;min-width:0}.field input:focus,.field select:focus{border-color:var(--wine);box-shadow:0 0 0 3px #43112f13}.field.full{grid-column:1/-1}.result{background:#f1e9bf;border-radius:12px;padding:17px;margin-top:16px}.result.good{background:#e5efcf}.result.bad{background:#f4dddd}.result strong{font-size:23px;color:var(--wine)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}.stat small{color:var(--muted)}.stat b{display:block;font-size:24px;color:var(--wine);margin-top:5px}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}.toolbar input{max-width:300px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:white}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid #f0e6e1;font-size:13px}th{background:#f5e9e9;color:var(--wine);font-size:11px;text-transform:uppercase;letter-spacing:.6px}tr:last-child td{border:0}.actions{display:flex;gap:6px}.mini{padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--wine);font-size:12px}.pill{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:800;background:#e5efcf;color:#356b24}.pill.warn{background:#fff0cb;color:#805a0b}.pill.bad{background:#f6dddd;color:#922e36}.category{border-radius:13px;overflow:hidden;background:white;border:1px solid var(--line)}.category img{width:100%;height:135px;object-fit:cover;display:block}.category div{padding:13px}.category b{color:var(--wine)}.category small{display:block;color:var(--muted);margin-top:4px}.notice{padding:12px 14px;background:#f5e9e9;border-left:4px solid var(--wine);border-radius:7px;color:#5b3447;font-size:13px}.footer{background:var(--wine);color:#fff;padding:35px 6%;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}.footer img{width:190px;height:70px;object-fit:contain}.footer small{color:#f1dfe8}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#14081199;display:grid;place-items:center;padding:15px;z-index:50}.modalbox{background:var(--paper);border-radius:15px;padding:23px;width:min(520px,100%);max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:transparent;font-size:24px;color:var(--wine)}.toast{position:fixed;right:20px;bottom:20px;background:#25131e;color:white;padding:13px 18px;border-radius:9px;z-index:70;box-shadow:0 5px 20px #0003}.muted{color:var(--muted)}@media(max-width:900px){.nav{gap:0}.nav button{padding:9px 7px;font-size:12px}.features{grid-template-columns:repeat(2,1fr)}.feature:nth-child(2){border:0}.grid.two{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.topbar{height:auto;min-height:70px;flex-wrap:wrap;padding:8px 4%}.brand img{width:150px;height:48px}.nav{width:100%;overflow:auto;justify-content:flex-start}.nav button{white-space:nowrap}.hero{min-height:390px;padding:35px 6%}.hero-logo{height:85px}.features{padding:12px 3%}.feature{padding:8px;border:0}.feature small{font-size:11px}main{padding:20px 4%}.formgrid,.grid.three,.stats{grid-template-columns:1fr 1fr}.footer{grid-template-columns:1fr}.field.full{grid-column:1/-1}}@media(max-width:390px){.formgrid,.grid.three,.stats{grid-template-columns:1fr}}
+
+.order-lines{display:grid;gap:12px}.order-line{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.order-line-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.order-line-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.order-line .field label{font-size:11px}.planner-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}.planner-summary .stat b{font-size:19px}.status-list{display:grid;gap:8px}.status-item{padding:10px 12px;border-radius:9px;background:#f7f0e9;font-size:13px}.status-item.good{background:#e5efcf}.status-item.bad{background:#f6dddd}.vehicle-card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}.small-note{font-size:12px;color:var(--muted);line-height:1.5}.recommend-box{padding:12px 14px;border:1px solid #d9c28c;background:#fff8e7;border-radius:10px;margin:12px 0;font-size:13px;line-height:1.55}.saved-order{border:1px solid var(--line);background:#fff;border-radius:10px;padding:13px;margin:10px 0}
+/* Refined Cravings visual system */
+:root{--wine:#43112f;--wine2:#5b173f;--cream:#f7f1eb;--paper:#fffdfb;--gold:#d8b45c;--line:#e8dcd7}
+.card{border-radius:18px;box-shadow:0 10px 30px #43112f0c;padding:24px}
+.section h2{letter-spacing:-.6px}
+.btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease;box-shadow:0 3px 10px #43112f12}
+.btn:hover{transform:translateY(-1px);box-shadow:0 7px 16px #43112f20}
+.field input,.field select{min-height:43px}
+th{position:sticky;top:0;z-index:1}
+@media(min-width:1100px){main{padding-left:6%;padding-right:6%}.section{margin:44px 0}}.saved-order h4{margin:0 0 7px;color:var(--wine)}@media print{body *{visibility:hidden!important}#printArea,#printArea *{visibility:visible!important}#printArea{position:absolute;left:0;top:0;width:100%;padding:20px;background:white!important;color:black!important}}@media(max-width:850px){.order-line-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.planner-summary{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.order-line-grid{grid-template-columns:1fr}.planner-summary{grid-template-columns:1fr 1fr}}
+
+.product-autocomplete{position:relative}.product-autocomplete input{width:100%;box-sizing:border-box}.product-suggestions{position:absolute;left:0;right:0;top:calc(100% + 3px);z-index:50;max-height:260px;overflow-y:auto;background:#fff;border:1px solid #d9c9c1;border-radius:9px;box-shadow:0 12px 28px #27100f20;padding:4px}.product-suggestion{display:block;width:100%;border:0;background:#fff;text-align:left;padding:10px 11px;border-radius:6px;color:#2e2525;font:inherit;cursor:pointer}.product-suggestion:hover,.product-suggestion.active{background:#f5eee8;color:var(--wine)}.product-no-match{padding:12px;color:var(--muted);font-size:13px}.order-line{position:relative;padding-top:14px}.line-close{position:absolute;right:9px;top:8px;border:0;background:#f5eee8;color:#6b344c;border-radius:50%;width:25px;height:25px;font-size:18px;line-height:1;cursor:pointer}.order-line-grid .field:first-child{padding-right:25px}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="#home"><img src="assets/cravings-logo.png" alt="Cravings Catering"></a>
+ <nav class="nav">
+  <button class="active" data-go="home">Home</button><button data-go="products">Products</button><button data-go="farms">Farms</button><button data-go="planner">Multi-product</button><button data-go="reports">Reports</button><button data-go="about">About</button>
+ </nav>
+ <button class="nav login" data-go="planner">Workspace</button>
+</header>
+<section class="hero" id="home"><div class="hero-copy">
+ <img class="hero-logo" src="assets/cravings-logo.png" alt="Cravings Catering">
+ <h1>Farm Procurement<br>Decision System</h1>
+ <p>Smart purchasing. Stronger farm partnerships.</p>
+ <button class="btn gold" data-go="planner">Start a purchase â†’</button>
+</div></section>
+<div class="features">
+ <div class="feature"><div class="feature-icon">â™§</div><div><b>Manage products</b><small>Add and track products</small></div></div>
+ <div class="feature"><div class="feature-icon">â‡„</div><div><b>Compare prices</b><small>Farm and market price comparison</small></div></div>
+ <div class="feature"><div class="feature-icon">â–¦</div><div><b>Calculate order costs</b><small>Transport and wastage</small></div></div>
+ <div class="feature"><div class="feature-icon">âœ“</div><div><b>Make smart decisions</b><small>Farm, market or review</small></div></div>
+</div>
+<main>
+<section class="section" id="products">
+ <div class="eyebrow">Product catalogue</div><h2>Manage purchasing products</h2><p class="sub">Manage the products Cravings purchases and enter the market reference prices you have independently verified.</p>
+ <div class="grid three" style="margin-bottom:18px">
+  <div class="category"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80"><div><b>Vegetables</b><small>Potato, tomato, onion, carrot and more</small></div></div>
+  <div class="category"><img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=700&q=80"><div><b>Fruits</b><small>Banana, mango, orange and more</small></div></div>
+  <div class="category"><img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=700&q=80'"><div><b>Dairy</b><small>Milk, butter, cheese and yoghurt</small></div></div>
+ </div>
+ <div class="card">
+  <div class="toolbar"><h3 style="margin:0">Products</h3><div class="actions"><input id="productSearch" type="search" placeholder="Search all procurement products..." aria-label="Search products" style="padding:11px 12px;border:1px solid #e4d4ce;border-radius:8px;min-width:220px"><button class="btn" id="addProduct">+ Add product</button></div></div>
+  <div id="freshCornerStatus" class="small-note" style="margin:10px 0">Connecting to Fresh Corner market data...</div><div class="tablewrap"><table><thead><tr><th>Product</th><th>Category</th><th>Unit</th><th>Default wastage</th><th>Editable reference price (ETB/unit)</th><th>Price source</th><th>Fresh Corner latest</th><th>Actions</th></tr></thead><tbody id="productRows"></tbody></table></div><div class="toolbar" style="justify-content:space-between;gap:12px;flex-wrap:wrap"><div class="actions"><label for="productPageSize" class="small-note">Show products</label><select id="productPageSize" aria-label="Number of products to show" style="padding:10px;border:1px solid #e4d4ce;border-radius:8px"><option value="5" selected>5</option><option value="10">10</option><option value="50">50</option><option value="100">100</option><option value="500">500</option><option value="1000">1000</option></select><button class="btn light" id="showMoreProducts" type="button">Show more</button></div><span class="small-note" id="productCountLabel"></span></div>
+ </div>
+</section>
+<section class="section" id="farms">
+ <div class="eyebrow">Supplier network</div><h2>Farm and supplier management</h2><p class="sub">Keep supplier contacts, locations and product offers in one place.</p>
+ <div class="card">
+  <div class="toolbar"><h3 style="margin:0">Registered farms</h3><button class="btn" id="addFarm">+ Add farm</button></div>
+  <div class="tablewrap"><table><thead><tr><th>Farm / supplier</th><th>Location</th><th>Contact</th><th>Products supplied</th><th>Actions</th></tr></thead><tbody id="farmRows"></tbody></table></div>
+ </div>
+</section>
+
+
+<section class="section" id="planner">
+ <div class="eyebrow">Multi-product logistics</div><h2>Purchase order &amp; vehicle load planner</h2>
+ <p class="sub">Combine products from different farms, enter quantities by weight or package, assign multiple trucks and allocate transportation, loading and unloading costs. Market reference prices are manually maintained and should be verified before purchasing. All product reference prices are editable.</p>
+ <div class="grid two">
+  <div class="card">
+   <div class="toolbar"><h3 style="margin:0">Purchase order lines</h3><button class="btn light" id="addOrderLine">+ Add product line</button></div>
+   <div class="order-lines" id="orderLines"></div>   <div class="toolbar"><button class="btn" id="runPlanner">Calculate full order</button><button class="btn light" id="printPlanner">Print decision</button><button class="btn light" id="savePlanner">Save purchase order</button></div>
+   <p class="small-note">The vehicle load planner is weight-based and therefore lists kg products only. This planner supports kg products only; litre and piece products are not included in vehicle load calculations. For each product choose direct kg or package entry, assign a truck number, and select Shared or Separate loading and unloading.</p>
+  </div>
+  <div class="card">
+   <h3>Truck transportation</h3>
+   <p class="small-note">Each truck has one fixed transport charge. If a truck carries several products, its fixed charge is shared across those products according to their weight.</p>
+   <h3 style="margin:18px 0 8px;font-size:18px">Shared loading and unloading costs</h3>
+   <p class="small-note">For each product line, choose Shared or Separate independently for loading and unloading. Shared totals are allocated only among product lines marked Shared. Separate charges stay with the product where they are entered.</p>
+   <div class="formgrid">
+    <div class="field"><label>Total shared loading cost (ETB)</label><input id="sharedLoading" type="number" min="0" step=".01" value="0"></div>
+    <div class="field"><label>Total shared unloading cost (ETB)</label><input id="sharedUnloading" type="number" min="0" step=".01" value="0"></div>
+   </div>
+   <div class="toolbar"><h3 style="margin:0;font-size:18px">Trucks</h3><button class="btn light" id="addVehicle">+ Add truck</button></div>
+   <div id="vehicleList" class="status-list"></div>
+   <div id="vehicleRecommendation" class="recommend-box">Add products and calculate the order to see suitable vehicle recommendations.</div>
+   <div class="notice">Load checks compare total product weight with each vehicleâ€™s estimated payload. Always verify axle limits, secure loading, refrigeration and actual vehicle specifications.</div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="toolbar"><h3 style="margin:0">Order calculation</h3><span class="muted" id="plannerStatus">Add product lines to begin.</span></div>
+  <div class="planner-summary">
+   <div class="stat"><small>Total packages</small><b id="sumPackages">0</b></div><div class="stat"><small>Total product weight</small><b id="sumNet">0 kg</b></div><div class="stat"><small>Vehicle payload used</small><b id="sumGross">0 kg</b></div><div class="stat"><small>Total landed cost</small><b id="sumCost">0 ETB</b></div>
+  </div>
+  <div id="vehicleChecks" class="status-list" style="margin:15px 0"></div><h3 style="margin:16px 0 8px">Truck handling summary</h3><div id="truckSummary" class="status-list"></div>
+  <div class="tablewrap"><table><thead><tr><th>Product / farm</th><th>Vehicle</th><th>Quantity method</th><th>Total kg</th><th>Purchase cost</th><th>Transport share</th><th>Loading</th><th>Unloading</th><th>Landed cost</th><th>Final cost/kg</th><th>Market price/kg</th><th>Decision</th></tr></thead><tbody id="plannerRows"><tr><td colspan="12">No calculation yet.</td></tr></tbody></table></div>
+  <p class="small-note" style="margin-top:12px">Each used truck's fixed transport cost is entered and counted once, then allocated only among products assigned to that truck. Shared loading and unloading are allocated only among product lines marked Shared for that expense. Separate charges stay with their own product.</p>
+ </div>
+</section>
+\n<section class="section" id="reports">
+ <div class="eyebrow">Procurement performance</div><h2>Reports and purchase history</h2><p class="sub">Review saved comparisons and procurement orders. Saved records include their date and can be printed.</p>
+ <div class="stats" style="margin-bottom:18px">
+  <div class="stat"><small>Saved decisions</small><b id="countStat">0</b></div><div class="stat"><small>Potential savings</small><b id="savingStat">0 ETB</b></div><div class="stat"><small>Latest comparison</small><b id="latestStat">â€”</b></div>
+ </div>
+ <div class="card"><div class="toolbar"><h3 style="margin:0">Decision history</h3><button class="btn light" id="exportCsv">Export CSV</button></div>
+ <div class="tablewrap"><table><thead><tr><th>Date</th><th>Product</th><th>Registered farm</th><th>Qty</th><th>Farm delivered cost/unit</th><th>Market/kg</th><th>Difference</th><th>Decision</th><th>Print</th></tr></thead><tbody id="historyRows"></tbody></table></div></div>
+ <div class="card" style="margin-top:16px"><div class="toolbar"><h3 style="margin:0">Saved multi-product procurement decisions</h3><span class="small-note">Saved in this browser</span></div><div id="savedOrders"><p class="small-note">No multi-product decisions saved yet.</p></div></div>
+</section>
+<section class="section" id="about">
+ <div class="grid two">
+  <div><div class="eyebrow">Our approach</div><h2>Better sourcing starts with better information.</h2><p class="sub">The Cravings Farm Procurement System helps the team compare direct farm purchasing with market alternatives using the full delivered costâ€”not just the quoted farm price.</p><p class="sub">The system is designed to support stronger relationships with farms, consistent product quality and disciplined purchasing decisions.</p></div>
+  <div class="card"><h3>Before confirming a purchase</h3><ul style="line-height:2;color:#5e4b54"><li>Confirm quality, grade and freshness.</li><li>Check food safety and supplier reliability.</li><li>Include all transport and handling costs.</li><li>Estimate spoilage and usable quantity.</li><li>Confirm delivery timing and storage capacity.</li></ul></div>
+ </div>
+</section>
+</main>
+<footer class="footer"><div><img src="assets/cravings-logo.png" alt="Cravings Catering"><p><small>Smart purchasing. Stronger farm partnerships.</small></p></div><div><b>Procurement workspace</b><p><small>Products<br>Farms and suppliers<br>Multi-product logistics<br>Reports and history</small></p></div><div><b>Important note</b><p><small>This first version stores data in this browser only. It is not yet a shared multi-user database.</small></p></div></footer>
+<div class="modal hidden" id="modal"><div class="modalbox"><div class="modalhead"><h3 id="modalTitle">Add record</h3><button class="close" id="closeModal">Ã—</button></div><form id="modalForm"></form></div></div>
+<div class="toast hidden" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const freshCornerProductNames=["7d butter 200gm","AMERICAN GARDEN U.S MUSTARD 680G","BEST CARROT 1KG","Beef 1st Grade","Beef Fillet Uncleaned","Beef Fillet Very Cleaned","Beef Mortadella Alema","Beef Ribs Meat","Beef Sausage Prime","Beef Special Top Round","Beef Top Side","Beef Trim Meat /Check Muscle Diaphragm/","Black Cumin","Butter 1kg Local","Butter 200gm Taykon","Butter 400gm lurpark unsalted import","CHICKEN THIGH ONE","CHICKEN WING ONE","Cheese Chiari Mozzarella Penguin","Cheese Cream Penguin","Cheese Kiri 108gm","Cheese Mozzarella Penguin","Cheese Provolone 7D","Cheese Ricotta 7D","Cheese Ricotta Penguin","Chicken Breast without Bone One","Chicken Habesha Big","Chicken Mortadella Alema","Chicken Neck One","Chicken Sausage Prime","Chicken one for Wot","Chickpease (Shimbra Dube)200gm","Corn Flakes Crispy Classic 500gm","Cream 7D","Cream Sour Penguin","DACHI KETCUP 5LIT","Dachi Chocolate Syrup","Dachi Pancake Syrup","Dachi Soya Sauce","Dry Meat","Elsa Kolo 1Kg","Export - Green Crispy Salad","Export - Lolo Rosso / salad 1KG","Export - Tarragon Herb","Export - Thyme Herb","FETA CHEESE PENGUINE","FRESH CORNER IMPORTED APPLE","Fresh Corner Imported - Orange 1KG","Fresh Corner Lima Bean/Aba Choma","Fresh corner Imported Grape 1KG","Fresh corner imported Blueberry","Garlic Paste Big","Ginger Paste 500gm","Goat Carcass","Goat Chops","Gold Valley Tahina","Golden Raisins","Granola Non Fasting 250GM","Granola Non Fasting 500GM","Green tea","HADERO COFFEE 0.25KG","Imported - Apple Green","Imported - Apple Red 1KG","Imported - Apple White","Imported - Black Berries","Imported - Grape Red 1KG","Imported - Kiwi 1KG","Imported - Mandarin","Imported - Pear","Imported Apple (Everyday)","KETCH UP 5LT","Kare herbal tea","Kerikede Tea","Ketchup 2 Lit","Kolo 200gm","Kosseret-Tea","La Viva sweet chili sauce","Laviva BBQ","Laviva Ketchup","Laviva Soya Sauce","Laviva viva Vinaigtte Classic","Local - Ambeshok /Gisheta/kaimag 1KG","Local - Banana 1KG","Local - Besobela","Local - Broccoli","Local - Cabbage Habesha 1KG","Local - Carrot","Local - Cauliflower","Local - Chili Green Short 1KG","Local - Chinese Cabbage","Local - Courgetti Green","Local - Cucumber 1KG","Local - Egg Plant 1KG","Local - Garlic 1KG","Local - Garlic Peeled 1KG","Local - Ginger 1KG","Local - Green Beans 1KG","Local - Guava (Zeitun) 1KG","Local - Ice Berg 1KG","Local - Indian Chili","Local - Leek 1KG","Local - Lemon 1KG","Local - Lolo Rosso / Biondo","Local - Mango Apple","Local - Orange Erer","Local - Papaya 1KG","Local - Paprika Green 1KG","Local - Paprika Red 1KG","Local - Paprika Yellow 1KG","Local - Pineapple 1KG","Local - Pomegranate (Roman)","Local - Pumpkin","Local - Raisin (Zebib)","Local - Red Cabbage 1KG","Local - Rosemary 1KG","Local - Squash 1KG","Local - Strawberry 1KG","Local - Sweet Potato 1KG","Local - Vamia","Local - Water Melon Black 1KG","Local - Water Melon Zebra 1KG","Local - White/Yellow Onion 1KG","Local - swiss chard (Kosta)","Local White Cabbage 1KG","Local red onion best 1KG","Local tomato for cooking 1KG","Local tomato for salads","Local tomato good","MAAROMA CUSCOUS 1000GR","MAAROMA CUSCOUS 500G","Maleda Peanut Butter","Milk 7D","Mix 250gm (Peanuts.Dube.Dabokolo Mix)","Mixed Fruit Jam","Moringa 50gm","Moringa Leaves Powder","Mozorila cheese 7D (KG)","Mutton Back Leg","Mutton Carcass","Mutton Chops","OMAAR TUNA 185G","OMAAR TUNA 95G","Organic chia seeds 1Kg","POTATO FOR CHIPS 1KG","Packed egg","Peanut Butter 1kg","Peanut Butter 400gm","Peanut With Golden Raisins","Peanuts 250gm","Quaker White Oats 500g","SALSA 400GM","SALSA 800GM","SLICED BLACK OIIVES GLASS 400G","SLICED GREEN OIIVES GLASS 400G","Salmon Fillet Skinless","Sambusa Lentll","Seni Datta 400gm","Shoat Jaw meat","Shoat Tripe","Special Mango Apple","Sweet Corn","TAZA GRANOLA CINAMON&BANANA 550G","TAZA GRANOLA OATS& Honey 550G","TAZA GRANOLA RAISN&COCONUT 550G","TENADAM (RUE)","Taza quick oats 500gm","The laughing cow light slice 200Gm","Tilapia Fillet Big 1KG","Tilapia Whole 1KG","Traditional made aybe","Vaccume slice cheese 200gm","Veal Ribs","Vegan Granola (Coconut) 250 GM","Vegan Granola (Coconut) 500 GM","Virginia Garden LIGHT SOYASAUCE 500ML","Virginia Garden STRAWBERRY SYRUP 624GM","Virginia Green Garden Extra Virgine Olive Oil","Virginia green garden AppleCider Vinegar","Virginia green garden BBQ Sauce","Virginia green garden Chocolate Syrup","Virginia green garden Hot Sauce","Virginia green garden Mayonnaise 237ML","Virginia green garden Mayonnaise 946ML","Virginia green garden Pancake Syrup","Virginia green garden Yellow Mustard","White Fish 1KG","Whole Dried Cranberries 250g","Whole almond 250gm","Yosef TAHINI paste 500G","Yosel Chocolate Tahini","cheedar cheese 7d","organic chia seeds 250g","organic chia seeds 500g","short Bread (Rich butter cookies)","virginia green garden Baked Beans","virginia green garden CREAM 170G","á‹¨áŠ­á‰µáŽ áˆµáŒ‹ (áŠ•á‰…áˆ) | Beef Nikel"];
+function freshCategory(name){{
+ const n=name.toLowerCase();
+ if(/beef|veal|mutton|goat|shoat|chicken|meat|mortadella|sausage/.test(n))return 'Meat';
+ if(/fish|salmon|tilapia|tuna/.test(n))return 'Fish';
+ if(/cheese|butter|milk|cream|yoghurt|feta/.test(n))return 'Dairy';
+ if(/apple|orange|grape|blueberry|banana|kiwi|pear|mandarin|mango|papaya|pineapple|pomegranate|strawberry|water melon|cranberr|raisin/.test(n))return 'Fruits';
+ if(/tea|cumin|cumin|chili|spice|rosemary|thyme|tarragon|kosseret|besobela|tenadam|ambeshok|rue/.test(n))return 'Spices';
+ if(/oil|vinegar|sauce|ketchup|mustard|tahina|tahini|syrup|mayonnaise|jam|paste/.test(n))return 'Pantry';
+ if(/granola|oats|couscous|kolo|peanut|almond|chia|corn flakes|chickpea|lentll|sambusa|bread|egg|beans|cereal/.test(n))return 'Dry goods';
+ return 'Vegetables';
+}}
+const defaultCatalog=freshCornerProductNames.map((name,index)=>({id:index+1,name,category:freshCategory(name),unit:'kg',waste:0,marketPrice:0,priceSource:'Fresh Corner monitored product name â€” enter a verified Cravings comparison price per kg',priceVerified:false}));
+const loadedProducts=read('cr_products',defaultCatalog);
+let products=Array.isArray(loadedProducts)?loadedProducts:defaultCatalog;
+// Keep the canonical Fresh Corner names complete while preserving saved product edits,
+// custom products, farms and decision history from earlier versions.
+if(Number(localStorage.getItem('cr_market_reference_catalog_version')||0)<8){
+ const byName=new Map(products.map(p=>[String(p.name||'').trim().toLocaleLowerCase(),p]));
+ const canonical=defaultCatalog.map(seed=>byName.get(seed.name.toLocaleLowerCase())||{...seed});
+ const canonicalNames=new Set(canonical.map(p=>String(p.name||'').trim().toLocaleLowerCase()));
+ const custom=products.filter(p=>!canonicalNames.has(String(p.name||'').trim().toLocaleLowerCase()));
+ products=canonical.concat(custom);
+ write('cr_products',products);
+ localStorage.setItem('cr_market_reference_catalog_version','8');
+}
+
+let farms=read('cr_farms',[]);
+let history=read('cr_history',[]);
+let currentResult=null;
+let productDisplayLimit=5;
+function persist(){write('cr_products',products);write('cr_farms',farms);write('cr_history',history)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)}
+function go(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});document.querySelectorAll('.nav [data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===id))}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+
+function freshCornerCell(p){
+ const hasPrice=p.freshCornerPrice!==undefined&&p.freshCornerPrice!==null&&p.freshCornerPrice!=='';
+ const price=hasPrice?`ETB ${Number(p.freshCornerPrice).toFixed(2)}`:'Price unavailable';
+ const availability=String(p.freshCornerAvailability||'Unknown');
+ return `<div><b>${esc(price)}</b><br><small class="muted">${esc(availability)} ? Unit unverified</small></div>`;
+}
+async function loadFreshCornerPrices(){
+ const status=$('freshCornerStatus');
+ try{
+  const response=await fetch('/api/procurement-prices');
+  if(!response.ok)throw new Error(`API returned ${response.status}`);
+  const data=await response.json();
+  const marketProducts=Array.isArray(data.products)?data.products:[];
+  if(!marketProducts.length)throw new Error('No products returned by the API');
+  const byName=new Map(products.map(p=>[String(p.name||'').trim().toLocaleLowerCase(),p]));
+  let nextId=products.reduce((max,p)=>Math.max(max,Number(p.id)||0),0)+1;
+  let added=0;
+  marketProducts.forEach(item=>{
+   const name=String(item.product_name||'').trim();
+   if(!name)return;
+   const key=name.toLocaleLowerCase();
+   let product=byName.get(key);
+   if(!product){
+    product={id:nextId++,name,category:freshCategory(name),unit:'Unverified',waste:0,marketPrice:0,priceSource:'Enter a verified Cravings comparison price',priceVerified:false};
+    products.push(product);
+    byName.set(key,product);
+    added++;
+   }
+   product.freshCornerPrice=item.price??null;
+   product.freshCornerAvailability=item.availability||'Unknown';
+   product.freshCornerUnit=item.price_unit||'unverified';
+   product.freshCornerUpdatedAt=item.recorded_at||data.latest_update||null;
+   product.freshCornerSource=item.source||'Fresh Corner';
+   product.freshCornerNote=item.note||'';
+  });
+  if(added)write('cr_products',products);
+  renderProducts();
+  const updated=data.latest_update?new Date(data.latest_update).toLocaleString():'Not provided';
+  status.textContent=`Fresh Corner connected: ${marketProducts.length} market records ? ${products.length} catalogue products ? Last update: ${updated}. ${data.warning||'Market units must be verified before comparison.'}`;
+ }catch(error){
+  status.textContent=`Fresh Corner data unavailable: ${error.message}. Your existing catalogue and prices are unchanged.`;
+  console.error('Fresh Corner connection error:',error);
+ }
+}
+
+function renderProducts(){
+ const query=String($('productSearch')?.value||'').trim().toLowerCase();
+ const filtered=products.filter(p=>[p.name,p.category,p.unit].some(v=>String(v||'').toLowerCase().includes(query)));
+ const visible=filtered.slice(0,productDisplayLimit);
+ $('productRows').innerHTML=visible.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.category)}</td><td>${esc(p.unit)}</td><td>${Number(p.waste)||0}%</td><td><input aria-label="${esc(p.name)} reference price" type="number" min="0" step=".01" value="${Number(p.marketPrice||0)}" style="width:125px;padding:8px;border:1px solid #e4d4ce;border-radius:7px" onchange="updateProductPrice(${p.id},this.value)" onkeydown="if(event.key==='Enter')this.blur()"></td><td><small class="muted">${esc(p.priceSource|| (p.priceVerified?'Manually entered market reference':'Manually entered / confirm'))}</small></td><td>${freshCornerCell(p)}</td><td><div class="actions"><button class="mini" onclick="editProduct(${p.id})">Edit</button><button class="mini" onclick="deleteProduct(${p.id})">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="8">No matching products found.</td></tr>';
+ const more=$('showMoreProducts'); if(more){more.classList.toggle('hidden',visible.length>=filtered.length);more.textContent=`Show more (${Math.min(Number($('productPageSize')?.value||5),filtered.length-visible.length)} more)`;}
+ if($('productCountLabel'))$('productCountLabel').textContent=`Showing ${visible.length} of ${filtered.length} products`;
+}
+window.updateProductPrice=(id,value)=>{const p=products.find(x=>Number(x.id)===Number(id));if(!p)return;const price=Number(value);if(!Number.isFinite(price)||price<0){toast('Enter a valid price.');renderProducts();return}p.marketPrice=price;p.priceVerified=false;p.priceSource='Manually updated by user';p.priceUpdatedAt=new Date().toISOString();if(typeof orderLines!=='undefined'){orderLines.forEach(l=>{if(String(l.productId)===String(id))l.market=price});if(typeof renderOrderLines==='function')renderOrderLines()}persist();renderProducts();toast('Product reference price updated.');};
+function renderFarms(){$('farmRows').innerHTML=farms.map(f=>`<tr><td><b>${esc(f.name)}</b></td><td>${esc(f.location)}</td><td>${esc(f.contact)}</td><td>${esc(f.products)}</td><td><div class="actions"><button class="mini" onclick="editFarm(${f.id})">Edit</button><button class="mini" onclick="deleteFarm(${f.id})">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="5">No farms registered yet.</td></tr>'}
+function renderHistory(){
+ $('historyRows').innerHTML=history.slice().reverse().map(h=>`<tr><td>${new Date(h.date).toLocaleDateString()}</td><td>${esc(h.product)}</td><td>${esc(h.farmName||'Not recorded')}</td><td>${h.qty} ${esc(h.unit||'kg')}</td><td>${Number(h.farm||0).toFixed(2)}</td><td>${Number(h.market||0).toFixed(2)}</td><td>${Number(h.diff||0).toFixed(2)} ETB</td><td><span class="pill ${h.decision==='BUY FROM MARKET'?'bad':''}">${esc(h.decision)}</span></td><td><button class="mini" onclick="printHistoryDecision(${h.id})">Print</button></td></tr>`).join('')||'<tr><td colspan="9">No saved decisions yet.</td></tr>';
+ const savings=history.reduce((s,h)=>s+Number(h.saving||0),0);
+ $('countStat').textContent=history.length;$('savingStat').textContent=savings.toLocaleString(undefined,{maximumFractionDigits:2})+' ETB';$('latestStat').textContent=history.length?history[history.length-1].decision:'â€”';
+ renderSavedOrders();
+}
+
+function openModal(title,fields,values={},save){
+ $('modalTitle').textContent=title;$('modalForm').innerHTML=fields.map(f=>`<div class="field" style="margin:12px 0"><label>${f.label}</label>${f.options?`<select name="${f.name}">${f.options.map(o=>`<option ${values[f.name]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input name="${f.name}" type="${f.type||'text'}" value="${esc(values[f.name]??'')}" ${f.required===false?'':'required'} ${f.min!==undefined?`min="${f.min}"`:''} ${f.step?`step="${f.step}"`:''}>`}</div>`).join('')+`<div class="toolbar"><button type="button" class="btn light" id="cancelModal">Cancel</button><button class="btn" type="submit">Save</button></div>`;
+ $('modal').classList.remove('hidden');$('cancelModal').onclick=closeModal;$('modalForm').onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));save(data);closeModal();persist();renderAll();toast('Saved successfully.')};
+}
+function closeModal(){$('modal').classList.add('hidden')}$('closeModal').onclick=closeModal;$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+const productFields=[{name:'name',label:'Product name'},{name:'category',label:'Category',options:['Vegetables','Fruits','Dairy','Meat','Fish','Grains','Spices','Oils','Pantry','Dry goods','Other']},{name:'unit',label:'Measurement unit',options:['kg','litre','piece']},{name:'waste',label:'Default wastage (%)',type:'number',min:0,step:'.1'},{name:'marketPrice',label:'Market reference price (ETB per selected unit)',type:'number',min:0,step:'.01'}];
+$('addProduct').onclick=()=>openModal('Add product',productFields,{waste:0,marketPrice:0},d=>products.push({id:Date.now(),...d,waste:+d.waste,marketPrice:+d.marketPrice,priceSource:'Enter a verified market price',priceVerified:false}));
+$('productSearch').addEventListener('input',()=>{productDisplayLimit=Number($('productPageSize')?.value||5);renderProducts()});
+$('productPageSize').addEventListener('change',()=>{productDisplayLimit=Number($('productPageSize').value||5);renderProducts()});
+$('showMoreProducts').onclick=()=>{productDisplayLimit=Math.min(1000,productDisplayLimit+Number($('productPageSize')?.value||5));renderProducts()};
+window.editProduct=id=>{const p=products.find(x=>x.id===id);openModal('Edit product',productFields,p,d=>{const priceChanged=Number(d.marketPrice)!==Number(p.marketPrice);Object.assign(p,{...d,waste:+d.waste,marketPrice:+d.marketPrice});if(priceChanged){p.priceVerified=false;p.priceSource='Manually updated by user';p.priceUpdatedAt=new Date().toISOString()}})};
+window.deleteProduct=id=>{if(confirm('Delete this product?')){products=products.filter(p=>p.id!==id);persist();renderAll()}};
+const farmFields=[{name:'name',label:'Farm / supplier name'},{name:'location',label:'Location'},{name:'contact',label:'Phone or contact person'},{name:'products',label:'Products supplied'}];
+$('addFarm').onclick=()=>openModal('Register farm',farmFields,{},d=>farms.push({id:Date.now(),...d}));
+window.editFarm=id=>{const f=farms.find(x=>x.id===id);openModal('Edit farm',farmFields,f,d=>Object.assign(f,d))};
+window.deleteFarm=id=>{if(confirm('Delete this farm?')){farms=farms.filter(f=>f.id!==id);persist();renderAll()}};
+window.deleteHistory=()=>toast('Decision history is permanent and cannot be deleted.');
+window.printHistoryDecision=id=>{const h=history.find(x=>Number(x.id)===Number(id));if(!h)return;const w=window.open('','_blank');if(!w){toast('Allow pop-ups to print this decision.');return}w.document.write(`<!doctype html><html><head><title>Cravings decision</title><style>body{font:14px Arial;padding:28px;color:#222}h1{color:#43112f}table{border-collapse:collapse;width:100%;margin-top:18px}td,th{border:1px solid #bbb;padding:10px;text-align:left}.decision{font-weight:bold;font-size:18px;margin-top:18px}
+.product-autocomplete{position:relative}.product-autocomplete input{width:100%;box-sizing:border-box}.product-suggestions{position:absolute;left:0;right:0;top:calc(100% + 3px);z-index:50;max-height:260px;overflow-y:auto;background:#fff;border:1px solid #d9c9c1;border-radius:9px;box-shadow:0 12px 28px #27100f20;padding:4px}.product-suggestion{display:block;width:100%;border:0;background:#fff;text-align:left;padding:10px 11px;border-radius:6px;color:#2e2525;font:inherit;cursor:pointer}.product-suggestion:hover,.product-suggestion.active{background:#f5eee8;color:var(--wine)}.product-no-match{padding:12px;color:var(--muted);font-size:13px}.order-line{position:relative;padding-top:14px}.line-close{position:absolute;right:9px;top:8px;border:0;background:#f5eee8;color:#6b344c;border-radius:50%;width:25px;height:25px;font-size:18px;line-height:1;cursor:pointer}.order-line-grid .field:first-child{padding-right:25px}
+</style></head><body><h1>Cravings Catering</h1><h2>Farm Procurement Decision</h2><p>Date: ${new Date(h.date).toLocaleString()}</p><table><tr><th>Product</th><td>${esc(h.product)}</td></tr><tr><th>Registered farm</th><td>${esc(h.farmName||'Not recorded')}</td></tr><tr><th>Quantity</th><td>${esc(h.qty)} ${esc(h.unit||'kg')}</td></tr><tr><th>Farm delivered cost/unit</th><td>${Number(h.farm||0).toFixed(2)} ETB</td></tr><tr><th>Market/kg</th><td>${Number(h.market||0).toFixed(2)} ETB</td></tr><tr><th>Difference</th><td>${Number(h.diff||0).toFixed(2)} ETB</td></tr></table><p class="decision">${esc(h.decision)}</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()};
+$('exportCsv').onclick=()=>{const rows=[['Date','Product','Registered farm','Qty','Farm delivered cost/unit','Market/kg','Difference','Decision'],...history.map(h=>[String(h.date||'').slice(0,10),h.product,h.farmName,h.qty+' '+(h.unit||'kg'),Number(h.farm||0).toFixed(2),Number(h.market||0).toFixed(2),Number(h.diff||0).toFixed(2),h.decision])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='cravings-decision-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+function renderAll(){renderProducts();renderFarms();renderHistory();if(typeof renderVehicles==='function')renderVehicles();if(typeof renderOrderLines==='function')renderOrderLines()}
+
+
+// MULTI-PRODUCT PROCUREMENT AND TRANSPORT PLANNER
+const nval=v=>{const n=Number(v);return Number.isFinite(n)&&n>=0?n:0};
+const vehicleCatalog=[
+ {type:'Pickup',min:800,max:1000,payload:1000},{type:'Tata / Mini Truck',min:500,max:1000,payload:1000},
+ {type:'Dyna',min:1500,max:3000,payload:3000},{type:'Canter',min:2000,max:4000,payload:4000},
+ {type:'NPR',min:3000,max:4000,payload:4000},{type:'NQR',min:4000,max:5000,payload:5000},
+ {type:'FSR',min:5000,max:7000,payload:7000},{type:'FVR',min:7000,max:10000,payload:10000},
+ {type:'Sino (10-wheel)',min:20000,max:25000,payload:25000},{type:'Trailer',min:30000,max:35000,payload:35000}
+];
+let vehicles=read('cr_vehicles',[{id:101,type:'Pickup',name:'Pickup 1',payload:1000,transport:1000}]);
+vehicles=vehicles.map(v=>{const isOldSeed=v.name==='Truck 1'&&Number(v.payload)===5000&&Number(v.transport)===8000;return {id:v.id,type:v.type||(isOldSeed?'Pickup':vehicleCatalog.find(x=>x.type===v.name)?.type||'Custom'),name:isOldSeed?'Pickup 1':(v.name||'Vehicle'),payload:isOldSeed?1000:(nval(v.payload)||5000),transport:isOldSeed?1000:(v.transport===undefined?1000:nval(v.transport))}});
+let orderLines=[],plannerResult=null;
+function vehicleOptions(selected){return vehicles.map(v=>`<option value="${v.id}" ${String(v.id)===String(selected)?'selected':''}>${esc(v.type||'Vehicle')} Â· ${esc(v.name)}</option>`).join('')}
+
+function kgProducts(){return products.filter(p=>String(p.unit||'kg').toLowerCase()==='kg')}
+function productMatches(query){const q=String(query||'').trim().toLocaleLowerCase();return kgProducts().filter(p=>!q||String(p.name||'').toLocaleLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));}
+function productSearchMarkup(line){const selected=products.find(p=>String(p.id)===String(line.productId));return `<div class="product-autocomplete"><input type="search" data-product-picker autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Type to search all Fresh Corner products..." value="${esc(selected?.name||'')}"><div class="product-suggestions" role="listbox" hidden></div></div>`}
+function showProductSuggestions(input,query){const wrap=input.closest('.product-autocomplete');const panel=wrap?.querySelector('.product-suggestions');if(!panel)return;const matches=productMatches(query).slice(0,30);panel.innerHTML=matches.length?matches.map(p=>`<button type="button" class="product-suggestion" role="option" data-product-id="${p.id}">${esc(p.name)}</button>`).join(''):'<div class="product-no-match">No matching product. Check the spelling.</div>';panel.hidden=false;input.setAttribute('aria-expanded','true');}
+function closeProductSuggestions(input){const wrap=input.closest('.product-autocomplete');const panel=wrap?.querySelector('.product-suggestions');if(panel)panel.hidden=true;input.setAttribute('aria-expanded','false');}
+function productOptionsMarkup(selected,query=''){
+ const q=String(query||'').trim().toLowerCase();
+ const list=kgProducts().filter(p=>!q||String(p.name||'').toLowerCase().includes(q));
+ if(selected&&!list.some(p=>String(p.id)===String(selected))){const chosen=kgProducts().find(p=>String(p.id)===String(selected));if(chosen)list.unshift(chosen)}
+ return '<option value="">Select a product</option>'+list.map(p=>`<option value="${p.id}" ${String(p.id)===String(selected)?'selected':''}>${esc(p.name)}</option>`).join('');
+}
+
+function freshCornerComparable(p){
+ if(!p || String(p.freshCornerAvailability||'').toLowerCase()!=='available')return null;
+ const price=Number(p.freshCornerPrice);
+ if(!Number.isFinite(price)||price<=0)return null;
+ const name=String(p.name||'');
+ if(/\b\d+(?:\.\d+)?\s*(?:ml|millilitres?|l|litres?)\b/i.test(name))return null;
+ if(/\b1\s*kg\b/i.test(name))return {price};
+ const grams=name.match(/\b(\d+(?:\.\d+)?)\s*(?:gm|grams?|g)\b/i);
+ if(grams){
+  const weight=Number(grams[1]);
+  if(weight>0&&weight<=1000)return {price:price*1000/weight};
+ }
+ return null;
+}
+
+function addOrderLine(data={}){
+ const id=Date.now()+Math.floor(Math.random()*9999);
+ const selectedProduct=data.productId??'';
+ const selected=products.find(p=>String(p.id)===String(selectedProduct));
+ orderLines.push({id,productId:selectedProduct,farm:data.farm||'',farmId:data.farmId||'',qtyMode:data.qtyMode||'package',packageCount:data.packageCount??1,packageWeight:data.packageWeight??(data.qty??20),directQty:data.directQty??data.qty??0,price:data.price??0,waste:data.waste??(selected?.waste||0),market:data.market??(freshCornerComparable(selected)?.price||0),vehicleId:data.vehicleId??vehicles[0]?.id??'',loadingMode:data.loadingMode||'shared',loadingCost:data.loadingCost??'',unloadingMode:data.unloadingMode||'shared',unloadingCost:data.unloadingCost??''});
+ renderOrderLines();renderPlannerRecommendation();
+}
+function renderOrderLines(){
+ const root=$('orderLines');
+ if(!orderLines.length){root.innerHTML='<div class="notice">No product lines yet. Add a product line to begin.</div>';return}
+ root.innerHTML=orderLines.map((l,i)=>`<div class="order-line" data-line="${l.id}"><button type="button" class="line-close" aria-label="Remove this product" title="Remove this product" onclick="removeOrderLine(${l.id})">Ã—</button>
+ <div class="order-line-grid">
+ <div class="field"><label>Product</label>${productSearchMarkup(l)}<small class="small-note">Type any letters to filter all ${products.length} Fresh Corner product names, then click a result.</small></div>
+ <div class="field"><label>Registered farm / supplier</label><select data-k="farmId"><option value="">Select registered farm</option>${farms.map(f=>`<option value="${f.id}" ${String(f.id)===String(l.farmId)?'selected':''}>${esc(f.name)}</option>`).join('')}</select></div>
+ <div class="field"><label>Quantity entry method</label><select data-k="qtyMode"><option value="package" ${l.qtyMode==='package'?'selected':''}>By package</option><option value="kg" ${l.qtyMode==='kg'?'selected':''}>Directly in kg</option></select></div>
+ <div class="field" data-wrap="packageCount" style="${l.qtyMode==='kg'?'display:none':''}"><label>Number of packages</label><input data-k="packageCount" type="number" min="1" step="1" value="${l.packageCount}"></div>
+ <div class="field" data-wrap="packageWeight" style="${l.qtyMode==='kg'?'display:none':''}"><label>Weight per package (kg)</label><input data-k="packageWeight" type="number" min="0" step=".1" value="${l.packageWeight}"></div>
+ <div class="field" data-wrap="directQty" style="${l.qtyMode==='package'?'display:none':''}"><label>Quantity (kg)</label><input data-k="directQty" type="number" min="0" step=".1" value="${l.directQty}"></div>
+ <div class="field"><label>Total quantity (kg)</label><input data-total-kg value="${(l.qtyMode==='package'?nval(l.packageCount)*nval(l.packageWeight):nval(l.directQty)).toFixed(2)} kg" disabled></div>
+ <div class="field"><label>Farm price (ETB/kg)</label><input data-k="price" type="number" min="0" step=".01" value="${l.price}"></div>
+ <div class="field"><label>Wastage (%)</label><input data-k="waste" type="number" min="0" max="99.9" step=".1" value="${l.waste}"></div>
+ <div class="field"><label>Fresh Corner market price (automatic)</label><div class="notice">${(()=>{const p=products.find(x=>String(x.id)===String(l.productId));const m=freshCornerComparable(p);return m?`ETB ${m.price.toFixed(2)}/kg ? Available`:`${esc(p?.freshCornerAvailability||'Price unavailable')} ? Verify unit or availability`;})()}</div></div>
+ <div class="field"><label>Assigned vehicle</label><select data-k="vehicleId">${vehicleOptions(l.vehicleId)}</select></div>
+ <div class="field"><label>Loading cost method</label><select data-k="loadingMode"><option value="shared" ${l.loadingMode==='shared'?'selected':''}>Shared</option><option value="separate" ${l.loadingMode==='separate'?'selected':''}>Separate</option></select></div>
+ <div class="field"><label>Separate loading cost (ETB)</label><input data-k="loadingCost" type="number" min="0" step=".01" value="${l.loadingCost}" ${l.loadingMode==='shared'?'disabled':''} placeholder="Only for Separate"></div>
+ <div class="field"><label>Unloading cost method</label><select data-k="unloadingMode"><option value="shared" ${l.unloadingMode==='shared'?'selected':''}>Shared</option><option value="separate" ${l.unloadingMode==='separate'?'selected':''}>Separate</option></select></div>
+ <div class="field"><label>Separate unloading cost (ETB)</label><input data-k="unloadingCost" type="number" min="0" step=".01" value="${l.unloadingCost}" ${l.unloadingMode==='shared'?'disabled':''} placeholder="Only for Separate"></div>
+ </div></div>`).join('');
+ root.querySelectorAll('.order-line').forEach(el=>{
+  const line=orderLines.find(x=>x.id===Number(el.dataset.line));
+  const productPicker=el.querySelector('[data-product-picker]');
+  productPicker.addEventListener('focus',()=>showProductSuggestions(productPicker,productPicker.value));
+  productPicker.addEventListener('input',()=>showProductSuggestions(productPicker,productPicker.value));
+  productPicker.addEventListener('keydown',event=>{
+   const panel=productPicker.closest('.product-autocomplete')?.querySelector('.product-suggestions');
+   const options=[...(panel?.querySelectorAll('.product-suggestion')||[])];
+   const active=options.findIndex(b=>b.classList.contains('active'));
+   if(event.key==='ArrowDown'&&options.length){event.preventDefault();options.forEach(b=>b.classList.remove('active'));options[Math.min(active+1,options.length-1)].classList.add('active');options[Math.min(active+1,options.length-1)].scrollIntoView({block:'nearest'});}
+   else if(event.key==='ArrowUp'&&options.length){event.preventDefault();options.forEach(b=>b.classList.remove('active'));options[Math.max(active-1,0)].classList.add('active');options[Math.max(active-1,0)].scrollIntoView({block:'nearest'});}
+   else if(event.key==='Enter'&&options.length){event.preventDefault();(options.find(b=>b.classList.contains('active'))||options[0]).click();}
+   else if(event.key==='Escape')closeProductSuggestions(productPicker);
+  });
+  const suggestionPanel=productPicker.closest('.product-autocomplete').querySelector('.product-suggestions');
+  suggestionPanel.addEventListener('mousedown',event=>{if(event.target.closest('[data-product-id]'))event.preventDefault()});
+  suggestionPanel.addEventListener('click',event=>{
+   const option=event.target.closest('[data-product-id]');if(!option)return;
+   const p=products.find(x=>String(x.id)===String(option.dataset.productId));if(!p)return;
+   line.productId=p.id;line.market=freshCornerComparable(p)?.price||0;line.waste=Number(p.waste||0);plannerResult=null;
+   renderOrderLines();renderPlannerRecommendation();
+  });
+  productPicker.addEventListener('blur',()=>setTimeout(()=>closeProductSuggestions(productPicker),160));
+  const updateTotal=()=>{const qty=line.qtyMode==='package'?nval(line.packageCount)*nval(line.packageWeight):nval(line.directQty);el.querySelector('[data-total-kg]').value=qty.toFixed(2)+' kg'};
+  el.querySelectorAll('[data-k]').forEach(inp=>{
+   const handler=()=>{
+    const k=inp.dataset.k;
+    if(k==='qtyMode'||k==='loadingMode'||k==='unloadingMode'){line[k]=inp.value;renderOrderLines();return}
+    if(k==='farmId'){line.farmId=inp.value;const selectedFarm=farms.find(f=>String(f.id)===String(inp.value));line.farm=selectedFarm?.name||'';plannerResult=null;return}
+    if(k==='productId'){line.productId=inp.value;const p=products.find(x=>String(x.id)===String(inp.value));if(p){line.market=freshCornerComparable(p)?.price||0;line.waste=Number(p.waste||0)}renderOrderLines();return}
+    if(['packageCount','packageWeight','directQty','price','waste','market','loadingCost','unloadingCost'].includes(k))line[k]=inp.value===''?0:nval(inp.value);
+    else line[k]=inp.value;
+    plannerResult=null;updateTotal();renderPlannerRecommendation();
+   };
+   inp.addEventListener('change',handler);
+   if(['packageCount','packageWeight','directQty'].includes(inp.dataset.k))inp.addEventListener('input',handler);
+  });
+ });
+}
+window.removeOrderLine=id=>{orderLines=orderLines.filter(l=>l.id!==id);renderOrderLines();renderPlannerRecommendation()};
+function renderVehicles(){
+ $('vehicleList').innerHTML=vehicles.map(v=>{const preset=vehicleCatalog.find(x=>x.type===v.type);return `<div class="vehicle-card"><div class="toolbar" style="margin:0"><b>${esc(v.type||'Vehicle')} Â· ${esc(v.name)}</b><div class="actions"><button class="mini" onclick="editVehicle(${v.id})">Edit</button><button class="mini" onclick="deleteVehicle(${v.id})">Delete</button></div></div><div class="small-note">${preset?`Estimated payload range: ${preset.min.toLocaleString()}â€“${preset.max.toLocaleString()} kg`:`Entered payload: ${v.payload.toLocaleString()} kg`} Â· Working payload: ${v.payload.toLocaleString()} kg Â· Editable transport quote: ${Number(v.transport).toLocaleString()} ETB</div></div>`}).join('')||'<div class="notice">Add a vehicle to start planning.</div>';
+}
+const vehicleFields=[{name:'type',label:'Common vehicle name',options:vehicleCatalog.map(x=>x.type).concat(['Custom'])},{name:'name',label:'Truck number / ID'},{name:'payload',label:'Estimated / entered payload (kg)',type:'number',min:1,step:'.1'},{name:'transport',label:'Transport price (ETB) â€” starts at 1,000; edit to actual quote',type:'number',min:0,step:'.01'}];
+function attachVehiclePreset(){const type=$('modalForm').querySelector('[name=type]'),payload=$('modalForm').querySelector('[name=payload]');type?.addEventListener('change',()=>{const preset=vehicleCatalog.find(x=>x.type===type.value);if(preset)payload.value=preset.payload;});}
+$('addVehicle').onclick=()=>{openModal('Add vehicle',vehicleFields,{type:'Pickup',name:`Vehicle ${vehicles.length+1}`,payload:1000,transport:1000},d=>{vehicles.push({id:Date.now(),...d,payload:+d.payload,transport:+d.transport});write('cr_vehicles',vehicles);renderVehicles();renderOrderLines();renderPlannerRecommendation()});attachVehiclePreset()};
+window.editVehicle=id=>{const v=vehicles.find(x=>x.id===id);openModal('Edit vehicle',vehicleFields,v,d=>{Object.assign(v,{...d,payload:+d.payload,transport:+d.transport});write('cr_vehicles',vehicles);renderVehicles();renderPlannerRecommendation()});attachVehiclePreset()};
+window.deleteVehicle=id=>{if(vehicles.length<2){toast('Keep at least one vehicle.');return}if(confirm('Delete this vehicle?')){vehicles=vehicles.filter(v=>v.id!==id);orderLines.forEach(l=>{if(String(l.vehicleId)===String(id))l.vehicleId=vehicles[0].id});write('cr_vehicles',vehicles);renderVehicles();renderOrderLines()}};
+
+function recommendVehicle(weight){
+ const suitable=vehicleCatalog.filter(v=>weight<=v.max).sort((a,b)=>a.max-b.max||b.min-a.min);
+ if(!suitable.length)return {text:'No listed vehicle has a sufficient estimated payload for this load. Split the load across multiple vehicles or arrange a larger suitable vehicle.',items:[]};
+ const best=suitable[0];return {text:`Suggested vehicle: ${best.type} (estimated ${best.min.toLocaleString()}â€“${best.max.toLocaleString()} kg). Load: ${weight.toLocaleString(undefined,{maximumFractionDigits:1})} kg. Confirm the actual vehicle plate, payload, body type and road conditions before booking.`,items:suitable};
+}
+function renderPlannerRecommendation(){
+ const el=$('vehicleRecommendation');if(!el)return;
+ const weight=orderLines.map(lineMetrics).reduce((a,l)=>a+l.net,0);
+ if(weight<=0){el.textContent='Enter product quantities to receive a recommendation.';return}
+ const r=recommendVehicle(weight);
+ const best=r.items[0];
+ const quoted=vehicles.filter(v=>nval(v.payload)>=weight).sort((a,b)=>nval(a.transport)-nval(b.transport));
+ el.innerHTML=best
+ ? `<b>RECOMMENDATION: ${esc(best.type)}</b><br><b>REASON:</b> Suitable estimated capacity for ${weight.toLocaleString(undefined,{maximumFractionDigits:1})} kg.<br>${quoted.length?`<b>LOWEST ENTERED TRANSPORT QUOTE:</b> ${esc(quoted[0].type)} · ${esc(quoted[0].name)} — ${nval(quoted[0].transport).toLocaleString()} ETB.`:'<b>NOTE:</b> No registered vehicle can carry the full load.'}`
+ : '<b>RECOMMENDATION:</b> No listed vehicle fits the full load. Review vehicle capacity.';
+}
+function renderSavedOrders(){
+ const el=$('savedOrders');if(!el)return;const orders=read('cr_orders',[]);
+ el.innerHTML=orders.slice().reverse().map(o=>`<div class="saved-order"><h4>Procurement decision #${o.id}</h4><div class="small-note">Recorded: ${new Date(o.date).toLocaleString()} Â· Total load: ${Number(o.totalNet||0).toLocaleString()} kg Â· Total landed cost: ${Number(o.totalCost||0).toLocaleString()} ETB Â· ${o.capacityOk?'Capacity checks passed':'Capacity warning recorded'}</div><div class="small-note">Vehicles: ${(o.checks||[]).map(c=>`${esc(c.type||'Vehicle')} Â· ${esc(c.name)} (${Number(c.gw).toLocaleString()} kg)`).join(' Â· ')}</div><div class="actions" style="margin-top:9px"><button class="mini" onclick="printSavedOrder(${o.id})">Print decision</button><button class="mini" onclick="deleteSavedOrder(${o.id})">Delete</button></div></div>`).join('')||'<p class="small-note">No multi-product decisions saved yet.</p>';
+}
+window.deleteSavedOrder=id=>{if(confirm('Delete this saved procurement decision?')){write('cr_orders',read('cr_orders',[]).filter(o=>o.id!==id));renderSavedOrders()}};
+window.printSavedOrder=id=>{const o=read('cr_orders',[]).find(x=>x.id===id);if(!o)return;const date=new Date(o.date).toLocaleString();const lines=(o.lines||[]).map(l=>`<tr><td>${esc(l.product)}</td><td>${esc(l.farm)}</td><td>${esc(l.vehicle)}</td><td>${Number(l.net).toFixed(2)} kg</td><td>${Number(l.purchase).toFixed(2)}</td><td>${Number(l.transportShare).toFixed(2)}</td><td>${Number(l.loading).toFixed(2)}</td><td>${Number(l.unloading).toFixed(2)}</td><td>${Number(l.landed).toFixed(2)}</td><td>${Number(l.actual).toFixed(2)}</td><td>${esc(l.decision)}</td></tr>`).join('');const trucks=(o.checks||[]).map(c=>`<li>${esc(c.type||'Vehicle')} Â· ${esc(c.name)}: ${Number(c.gw).toFixed(2)} kg / ${Number(c.payload).toFixed(2)} kg Â· Transport ${Number(c.transport).toFixed(2)} ETB</li>`).join('');const w=window.open('','_blank');if(!w){toast('Allow pop-ups to print this record.');return}w.document.write(`<!doctype html><html><head><title>Cravings Procurement Decision ${o.id}</title><style>body{font:13px Arial;padding:24px;color:#222}h1{color:#43112f}table{border-collapse:collapse;width:100%;font-size:11px}th,td{border:1px solid #bbb;padding:7px;text-align:left}th{background:#eee}.meta{line-height:1.8}.total{font-size:16px;font-weight:bold;margin-top:15px}
+.product-autocomplete{position:relative}.product-autocomplete input{width:100%;box-sizing:border-box}.product-suggestions{position:absolute;left:0;right:0;top:calc(100% + 3px);z-index:50;max-height:260px;overflow-y:auto;background:#fff;border:1px solid #d9c9c1;border-radius:9px;box-shadow:0 12px 28px #27100f20;padding:4px}.product-suggestion{display:block;width:100%;border:0;background:#fff;text-align:left;padding:10px 11px;border-radius:6px;color:#2e2525;font:inherit;cursor:pointer}.product-suggestion:hover,.product-suggestion.active{background:#f5eee8;color:var(--wine)}.product-no-match{padding:12px;color:var(--muted);font-size:13px}.order-line{position:relative;padding-top:14px}.line-close{position:absolute;right:9px;top:8px;border:0;background:#f5eee8;color:#6b344c;border-radius:50%;width:25px;height:25px;font-size:18px;line-height:1;cursor:pointer}.order-line-grid .field:first-child{padding-right:25px}
+</style></head><body><h1>Cravings Catering</h1><h2>Farm Procurement Decision Record</h2><div class="meta">Record ID: ${o.id}<br>Recorded date: ${date}<br>Total product weight: ${Number(o.totalNet||0).toFixed(2)} kg<br>Vehicle capacity status: ${o.capacityOk?'Within entered payload estimates':'Capacity warning â€” review required'}</div><h3>Vehicle allocation</h3><ul>${trucks}</ul><h3>Product cost decision</h3><table><thead><tr><th>Product</th><th>Farm</th><th>Vehicle</th><th>Qty</th><th>Purchase</th><th>Transport</th><th>Loading</th><th>Unloading</th><th>Landed</th><th>Cost/kg</th><th>Decision</th></tr></thead><tbody>${lines}</tbody></table><p class="total">Transport: ${Number(o.totalTransport||0).toFixed(2)} ETB | Loading: ${Number(o.totalLoading||0).toFixed(2)} ETB | Unloading: ${Number(o.totalUnloading||0).toFixed(2)} ETB | Total landed cost: ${Number(o.totalCost||0).toFixed(2)} ETB</p><p>Payload figures are estimates. Confirm actual vehicle capacity and suitability before dispatch.</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()};
+
+function lineMetrics(l){
+ const packages=l.qtyMode==='package'?nval(l.packageCount):0,packageWeight=nval(l.packageWeight),net=l.qtyMode==='package'?packages*packageWeight:nval(l.directQty),gross=net;
+ const usable=net*(1-Math.min(99.9,nval(l.waste))/100);
+ const product=products.find(p=>String(p.id)===String(l.productId));
+ const market=freshCornerComparable(product);
+ return {...l,packages,packageWeight,net,gross,usable,market:market?.price||0,marketVerified:!!market,purchase:net*nval(l.price),quantityLabel:l.qtyMode==='package'?`${packages} packages ? ${packageWeight} kg`:`${net} kg`};
+}
+function runPlanner(){
+ if(!orderLines.length){toast('Add at least one product line.');return}
+ const lines=orderLines.map(lineMetrics);
+ if(lines.some(l=>!products.some(p=>String(p.id)===String(l.productId))||!farms.some(f=>String(f.id)===String(l.farmId))||l.net<=0||l.usable<=0||(l.qtyMode==='package'&&(!Number.isInteger(l.packages)||l.packageWeight<=0))||!vehicles.some(v=>String(v.id)===String(l.vehicleId)))){toast('Select a registered farm, then check quantity, package weight, wastage and vehicle assignment on every line.');return}
+ const results=[],checks=[],truckRows=[];let totalNet=0,totalGross=0,totalPackages=0,totalCost=0;
+ const sharedLoad=nval($('sharedLoading').value),sharedUnload=nval($('sharedUnloading').value);
+ function allocateShared(total,modeKey){
+  const eligible=lines.filter(l=>l[modeKey]==='shared');
+  const weight=eligible.reduce((a,l)=>a+l.net,0);
+  const map=new Map();
+  eligible.forEach(l=>map.set(l.id,weight?total*l.net/weight:0));
+  return map;
+ }
+ const sharedLoadMap=allocateShared(sharedLoad,'loadingMode');
+ const sharedUnloadMap=allocateShared(sharedUnload,'unloadingMode');
+ for(const v of vehicles){
+  const group=lines.filter(l=>String(l.vehicleId)===String(v.id));if(!group.length)continue;
+  const gw=group.reduce((a,l)=>a+l.gross,0);
+  let truckTransport=0,truckLoading=0,truckUnloading=0,truckLanded=0;
+  group.forEach(l=>{
+   const transportShare=nval(v.transport)*(l.gross/(gw||1));
+   const loading=l.loadingMode==='shared'?(sharedLoadMap.get(l.id)||0):nval(l.loadingCost);
+   const unloading=l.unloadingMode==='shared'?(sharedUnloadMap.get(l.id)||0):nval(l.unloadingCost);
+   const handlingShare=loading+unloading,landed=l.purchase+transportShare+handlingShare,actual=landed/l.usable,diff=nval(l.market)-actual;
+   let decision=!l.marketVerified?'VERIFY MARKET PRICE':diff>0.005?'BUY FROM FARM':diff<-.005?'BUY FROM MARKET':'EITHER OPTION';
+   const product=products.find(p=>String(p.id)===String(l.productId));
+   results.push({product:product?.name||'Product',farm:farms.find(f=>String(f.id)===String(l.farmId))?.name||l.farm||'Unspecified farm',vehicle:(v.type||'Vehicle')+' Â· '+v.name,quantityLabel:l.quantityLabel,net:l.net,purchase:l.purchase,transportShare,loading,unloading,handlingShare,landed,usable:l.usable,actual,market:nval(l.market),decision});
+   truckTransport+=transportShare;truckLoading+=loading;truckUnloading+=unloading;truckLanded+=landed;
+   totalNet+=l.net;totalGross+=l.gross;totalPackages+=l.packages;totalCost+=landed;
+  });
+  const wp=v.payload>0?gw/v.payload*100:Infinity;
+  checks.push({id:v.id,type:v.type||'Vehicle',name:v.name,gw,payload:nval(v.payload),wp,ok:wp<=100,transport:nval(v.transport),loading:truckLoading,unloading:truckUnloading,transportAllocated:truckTransport,landed:truckLanded,productCount:group.length});
+ }
+ $('sumPackages').textContent=totalPackages.toLocaleString();
+ $('sumNet').textContent=totalNet.toLocaleString(undefined,{maximumFractionDigits:2})+' kg';
+ $('sumGross').textContent=totalGross.toLocaleString(undefined,{maximumFractionDigits:2})+' kg';
+ $('sumCost').textContent=totalCost.toLocaleString(undefined,{maximumFractionDigits:2})+' ETB';
+ $('vehicleChecks').innerHTML=checks.map(c=>{const rec=recommendVehicle(c.gw);return `<div class="status-item ${c.ok?'good':'bad'}"><b>${esc(c.type||'Vehicle')} Â· ${esc(c.name)}:</b> ${c.ok?'Within entered payload':'OVER CAPACITY'} Â· Weight ${c.gw.toFixed(1)}/${c.payload} kg (${Number.isFinite(c.wp)?c.wp.toFixed(1):'N/A'}%)<br><span class="small-note">Fixed transport entered once: ${c.transport.toLocaleString()} ETB Â· ${esc(rec.items[0]?.type||'No listed vehicle fits')} is the smallest estimated option for this load.</span></div>`}).join('');
+ $('plannerRows').innerHTML=results.map(r=>`<tr><td><b>${esc(r.product)}</b><br><small>${esc(r.farm)}</small></td><td>${esc(r.vehicle)}</td><td>${esc(r.quantityLabel)}</td><td>${r.net.toFixed(2)} kg</td><td>${r.purchase.toFixed(2)} ETB</td><td>${r.transportShare.toFixed(2)} ETB</td><td>${r.loading.toFixed(2)} ETB</td><td>${r.unloading.toFixed(2)} ETB</td><td>${r.landed.toFixed(2)} ETB</td><td><b>${r.actual.toFixed(2)} ETB</b></td><td>${r.market.toFixed(2)} ETB/kg</td><td><span class="pill ${r.decision==='BUY FROM MARKET'?'bad':''}">${r.decision}</span></td></tr>`).join('');
+ $('plannerStatus').textContent=checks.every(c=>c.ok)?'Load checks passed':'Capacity warning â€” revise truck assignments';
+ const totalTransport=checks.reduce((sum,c)=>sum+c.transport,0),totalLoading=checks.reduce((sum,c)=>sum+c.loading,0),totalUnloading=checks.reduce((sum,c)=>sum+c.unloading,0);
+ plannerResult={id:Date.now(),date:new Date().toISOString(),lines:results,checks,totalPackages,totalNet,totalGross,totalCost,totalTransport,totalLoading,totalUnloading,sharedLoading:sharedLoad,sharedUnloading:sharedUnload,capacityOk:checks.every(c=>c.ok)};
+ renderPlannerRecommendation();
+ $('truckSummary').innerHTML=checks.map(c=>`<div class="status-item"><b>${esc(c.type||'Vehicle')} Â· ${esc(c.name)}</b> Â· ${c.productCount} product lines Â· Handles ${c.gw.toLocaleString(undefined,{maximumFractionDigits:2})} kg<br>Transport ${c.transport.toLocaleString()} ETB (allocated ${c.transportAllocated.toFixed(2)}) Â· Loading ${c.loading.toFixed(2)} ETB Â· Unloading ${c.unloading.toFixed(2)} ETB Â· <b>Truck total ${c.landed.toFixed(2)} ETB</b></div>`).join('')+
+ `<div class="notice"><b>All trucks:</b> Transport ${totalTransport.toLocaleString()} ETB Â· Loading ${totalLoading.toFixed(2)} ETB Â· Unloading ${totalUnloading.toFixed(2)} ETB Â· <b>Overall landed cost ${totalCost.toFixed(2)} ETB</b></div>`;
+}
+$('addOrderLine').onclick=()=>addOrderLine();$('runPlanner').onclick=runPlanner;
+$('printPlanner').onclick=()=>{if(!plannerResult){runPlanner();if(!plannerResult)return}const rows=plannerResult.lines.map(l=>`<tr><td>${esc(l.product)}</td><td>${esc(l.farm)}</td><td>${Number(l.net||0).toFixed(2)} kg</td><td>${Number(l.actual||0).toFixed(2)} ETB</td><td>${Number(l.market||0).toFixed(2)} ETB/kg</td><td>${(Number(l.market||0)-Number(l.actual||0)).toFixed(2)} ETB</td><td>${esc(l.decision)}</td></tr>`).join('');const w=window.open('','_blank');if(!w){toast('Allow pop-ups to print this decision.');return}w.document.write(`<!doctype html><html><head><title>Cravings purchase decision</title><style>body{font:13px Arial;padding:24px;color:#222}h1{color:#43112f}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:8px;text-align:left}th{background:#f4eee9}
+.product-autocomplete{position:relative}.product-autocomplete input{width:100%;box-sizing:border-box}.product-suggestions{position:absolute;left:0;right:0;top:calc(100% + 3px);z-index:50;max-height:260px;overflow-y:auto;background:#fff;border:1px solid #d9c9c1;border-radius:9px;box-shadow:0 12px 28px #27100f20;padding:4px}.product-suggestion{display:block;width:100%;border:0;background:#fff;text-align:left;padding:10px 11px;border-radius:6px;color:#2e2525;font:inherit;cursor:pointer}.product-suggestion:hover,.product-suggestion.active{background:#f5eee8;color:var(--wine)}.product-no-match{padding:12px;color:var(--muted);font-size:13px}.order-line{position:relative;padding-top:14px}.line-close{position:absolute;right:9px;top:8px;border:0;background:#f5eee8;color:#6b344c;border-radius:50%;width:25px;height:25px;font-size:18px;line-height:1;cursor:pointer}.order-line-grid .field:first-child{padding-right:25px}
+</style></head><body><h1>Cravings Catering</h1><h2>Multi-product procurement decision</h2><p>Date: ${new Date(plannerResult.date).toLocaleString()}</p><table><thead><tr><th>Product</th><th>Registered farm</th><th>Qty</th><th>Farm delivered cost/unit</th><th>Market/kg</th><th>Difference</th><th>Decision</th></tr></thead><tbody>${rows}</tbody></table><p>Total weight: ${Number(plannerResult.totalNet||0).toFixed(2)} kg</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()};
+$('savePlanner').onclick=()=>{if(plannerResult?.saved){toast('This purchase order is already saved.');return}if(!plannerResult){runPlanner();if(!plannerResult)return}plannerResult.date=new Date().toISOString();plannerResult.saved=true;const orders=read('cr_orders',[]);orders.push(plannerResult);write('cr_orders',orders);const savedAt=plannerResult.date;const newHistory=plannerResult.lines.map((l,index)=>({id:Date.now()+index,orderId:plannerResult.id,lineIndex:index,date:savedAt,product:l.product,farmName:l.farm,qty:Number(l.net||0),unit:'kg',farm:Number(l.actual||0),market:Number(l.market||0),diff:Number(l.market||0)-Number(l.actual||0),decision:l.decision,saving:Math.max(0,Number(l.market||0)-Number(l.actual||0))*Number(l.usable||0)}));history.push(...newHistory);persist();renderHistory();renderSavedOrders();toast(plannerResult.capacityOk?'Saved: every product decision was added to Decision History.':'Saved to Decision History with a vehicle capacity warning.')};
+['sharedLoading','sharedUnloading'].forEach(id=>$(id).addEventListener('input',()=>plannerResult=null));
+renderVehicles();renderPlannerRecommendation();renderSavedOrders();
+
+renderAll();
+loadFreshCornerPrices();
+</script>
+</body></html>
